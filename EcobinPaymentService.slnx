@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="EcobinPaymentService.Repository/EcobinPaymentService.Repository.csproj" />
+  <Project Path="EcobinPaymentService.Service/EcobinPaymentService.Service.csproj" />
+  <Project Path="EcobinPaymentService.Shared/EcobinPaymentService.Shared.csproj" />
+  <Project Path="EcobinPaymentService.Web/EcobinPaymentService.Web.csproj" />
+</Solution>

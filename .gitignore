@@ -1,0 +1,27 @@
+
+# .NET build output
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Development configuration and secrets
+**/appsettings.Development.json
+**/appsettings.Local.json
+.env
+.env.*
+!.env.example
+
+# Test results
+**/TestResults/
+
+# Publish output
+**/publish/
+**/artifacts/
+
+# IDE
+.idea/
+.vscode/

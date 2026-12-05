@@ -1,0 +1,6 @@
+@EcobinPaymentService.Web_HostAddress = http://localhost:5079
+
+GET {{EcobinPaymentService.Web_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
