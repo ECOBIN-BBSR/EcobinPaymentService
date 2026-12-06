@@ -5,20 +5,12 @@ namespace EcobinPaymentService.Shared.DTOs.Request;
 
 public class CreatePaymentRequestDto
 {
-    [Range(1, long.MaxValue)]
-    public long DeliveryId { get; set; }
+    [Range(typeof(long), "1", "9223372036854775807")]
+    public long UserId { get; set; }
 
-    public Guid ProductId { get; set; }
-
-    [Range(1, long.MaxValue)]
+    [Range(typeof(long), "1", "9223372036854775807")]
     public long SellerId { get; set; }
 
-    [Range(1, long.MaxValue)]
+    [Range(typeof(long), "1", "9223372036854775807")]
     public long BuyerId { get; set; }
-
-    [Range(1, long.MaxValue)]
-    public long CollectorId { get; set; }
-
-    [Range(typeof(decimal), "0.01", "9999999999999999.99")]
-    public decimal Amount { get; set; }
 }
