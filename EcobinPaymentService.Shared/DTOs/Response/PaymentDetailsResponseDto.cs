@@ -17,8 +17,6 @@ public class PaymentDetailsResponseDto
 
     public DateTimeOffset CreatedAt { get; set; }
 
-    public DateTimeOffset UpdatedAt { get; set; }
-
     public DateTimeOffset? ActivatedAt { get; set; }
 
     public DateTimeOffset? CompletedAt { get; set; }
