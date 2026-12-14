@@ -15,9 +15,9 @@ public class PaymentDetailsResponseDto
 
     public PaymentStatus Status { get; set; }
 
-    public DateTimeOffset CreatedAt { get; set; }
+    public string CreatedAt { get; set; } = string.Empty;
 
-    public DateTimeOffset? ActivatedAt { get; set; }
+    public string? ActivatedAt { get; set; }
 
-    public DateTimeOffset? CompletedAt { get; set; }
+    public string? CompletedAt { get; set; }
 }

@@ -1,4 +1,5 @@
 
+using System.Globalization;
 using EcobinPaymentService.Repository.Entities;
 using EcobinPaymentService.Shared.DTOs.Response;
 
@@ -8,6 +9,16 @@ public static class PaymentMapper
 {
     private static readonly TimeSpan IstOffset =
         TimeSpan.FromMinutes(330);
+
+    private const string DateTimeFormat =
+        "dd MMM yyyy, hh:mm:ss tt 'IST'";
+
+    private static string FormatTimestamp(DateTimeOffset timestamp)
+    {
+        return timestamp
+            .ToOffset(IstOffset)
+            .ToString(DateTimeFormat, CultureInfo.InvariantCulture);
+    }
 
     public static PaymentDetailsResponseDto ToResponseDto(
         Payment payment)
@@ -20,14 +31,15 @@ public static class PaymentMapper
             BuyerId = payment.BuyerId,
             Status = payment.Status,
 
-            CreatedAt = payment.CreatedAt
-                .ToOffset(IstOffset),
+            CreatedAt = FormatTimestamp(payment.CreatedAt),
 
-            ActivatedAt = payment.ActivatedAt
-                ?.ToOffset(IstOffset),
+            ActivatedAt = payment.ActivatedAt.HasValue
+                ? FormatTimestamp(payment.ActivatedAt.Value)
+                : null,
 
-            CompletedAt = payment.CompletedAt
-                ?.ToOffset(IstOffset)
+            CompletedAt = payment.CompletedAt.HasValue
+                ? FormatTimestamp(payment.CompletedAt.Value)
+                : null
         };
     }
 }

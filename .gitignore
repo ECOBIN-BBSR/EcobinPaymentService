@@ -25,3 +25,6 @@
 # IDE
 .idea/
 .vscode/
+
+# Confidential development configurations
+**/appsettings.Development.json
