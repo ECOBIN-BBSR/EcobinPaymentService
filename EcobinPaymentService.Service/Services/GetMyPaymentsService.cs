@@ -36,7 +36,7 @@ public class GetMyPaymentsService : IGetMyPaymentsService
 
         List<Payment> payments = role.Trim().ToLowerInvariant() switch
         {
-            "buyer" => await _paymentRepository.GetByBuyerIdAsync(
+            "collector" => await _paymentRepository.GetByBuyerIdAsync(
                 userId, cancellationToken),
 
             "seller" => await _paymentRepository.GetBySellerIdAsync(

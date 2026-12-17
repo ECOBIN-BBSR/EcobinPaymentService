@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace EcobinPaymentService.Web.Controllers;
 
 #if DEBUG
-
+[NonController]
 [ApiController]
 [Route("api/dev-auth")]
 public class DevAuthController : ControllerBase

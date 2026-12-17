@@ -62,7 +62,11 @@ var connectionString = builder.Configuration
         "Database connection string not found.");
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseNpgsql(connectionString));
+    options.UseNpgsql(connectionString, npgsqlOptions =>
+    {
+        npgsqlOptions.MigrationsHistoryTable(
+            "__PaymentMigrationsHistory");
+    }));
 
 // JWT configuration
 var jwtIssuer = builder.Configuration["Jwt:Issuer"]
