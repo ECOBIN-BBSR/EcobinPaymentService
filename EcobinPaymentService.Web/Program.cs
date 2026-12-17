@@ -12,7 +12,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
-using EcobinPaymentService.Web.Authentication;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -134,9 +134,7 @@ if (builder.Environment.IsDevelopment())
 }
 
 
-#if DEBUG
-builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
-#endif
+
 
 // Repository Layer
 builder.Services.AddScoped<IPaymentRepository, PaymentRepository>();

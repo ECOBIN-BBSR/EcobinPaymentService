@@ -17,7 +17,8 @@ public class PaymentConfiguration
         builder.Property(p => p.Id)
             .ValueGeneratedOnAdd();
 
-        builder.Property(p => p.UserId)
+        builder.Property(p => p.BidId)
+            .HasColumnType("uuid")
             .IsRequired();
 
         builder.Property(p => p.SellerId)
@@ -42,7 +43,8 @@ public class PaymentConfiguration
             .HasColumnType("timestamp with time zone")
             .IsRequired(false);
 
-        builder.HasIndex(p => p.UserId);
+        builder.HasIndex(p => p.BidId)
+            .IsUnique();
 
         builder.HasIndex(p => p.SellerId);
 

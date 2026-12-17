@@ -33,6 +33,9 @@ namespace EcobinPaymentService.Repository.Persistence.Migrations
                     b.Property<DateTimeOffset?>("ActivatedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<Guid>("BidId")
+                        .HasColumnType("uuid");
+
                     b.Property<long>("BuyerId")
                         .HasColumnType("bigint");
 
@@ -48,16 +51,14 @@ namespace EcobinPaymentService.Repository.Persistence.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("integer");
 
-                    b.Property<long>("UserId")
-                        .HasColumnType("bigint");
-
                     b.HasKey("Id");
+
+                    b.HasIndex("BidId")
+                        .IsUnique();
 
                     b.HasIndex("BuyerId");
 
                     b.HasIndex("SellerId");
-
-                    b.HasIndex("UserId");
 
                     b.ToTable("payments", (string)null);
                 });

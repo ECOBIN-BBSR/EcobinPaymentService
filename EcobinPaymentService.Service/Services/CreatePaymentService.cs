@@ -28,19 +28,34 @@ public class CreatePaymentService : ICreatePaymentService
     {
         ArgumentNullException.ThrowIfNull(request);
 
-        if (request.UserId <= 0 ||
-            request.SellerId <= 0 ||
-            request.BuyerId <= 0)
+        if (request.BidId == Guid.Empty)
         {
             throw new ArgumentException(
-                "UserId, SellerId and BuyerId must be positive.");
+                "A valid BidId is required.");
+        }
+
+        if (request.SellerId <= 0 ||
+            request.CollectorId <= 0)
+        {
+            throw new ArgumentException(
+                "SellerId and CollectorId must be positive.");
+        }
+
+        var existingPayment =
+            await _paymentRepository.GetByBidIdAsync(
+                request.BidId, cancellationToken);
+
+        if (existingPayment != null)
+        {
+            throw new InvalidOperationException(
+                "A payment already exists for this bid.");
         }
 
         var payment = new Payment
         {
-            UserId = request.UserId,
+            BidId = request.BidId,
             SellerId = request.SellerId,
-            BuyerId = request.BuyerId,
+            BuyerId = request.CollectorId,
             Status = PaymentStatus.Pending,
             CreatedAt = DateTimeOffset.UtcNow,
             ActivatedAt = null,

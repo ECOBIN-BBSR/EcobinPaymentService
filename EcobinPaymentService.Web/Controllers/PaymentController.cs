@@ -33,13 +33,33 @@ public class PaymentController : ControllerBase
         _getMyPaymentsService = getMyPaymentsService;
     }
 
+
+
     // Create Payment
     [HttpPost]
-    [Authorize(Roles = PaymentRoles.DeliveryService)]
+    [Authorize(Roles = PaymentRoles.Seller)]
     public async Task<ActionResult<PaymentDetailsResponseDto>> Create(
         [FromBody] CreatePaymentRequestDto request,
         CancellationToken cancellationToken)
     {
+        if (!TryGetAuthenticatedUserId(out long sellerId))
+        {
+            return Forbid();
+        }
+
+        if (request.SellerId != sellerId)
+        {
+            return Forbid();
+        }
+
+        if (request.BidId == Guid.Empty)
+        {
+            return BadRequest(new
+            {
+                message = "A valid BidId is required."
+            });
+        }
+
         var payment = await _createPaymentService.HandleAsync(
             request, cancellationToken);
 
@@ -48,6 +68,8 @@ public class PaymentController : ControllerBase
             new { id = payment.Id },
             payment);
     }
+
+
 
     // Activate Payment
     [HttpPost("{id:long}/activate")]

@@ -33,15 +33,15 @@ public class PaymentRepository : IPaymentRepository
                 cancellationToken);
     }
 
-    public async Task<List<Payment>> GetByUserIdAsync(
-        long userId,
+    public async Task<Payment?> GetByBidIdAsync(
+        Guid bidId,
         CancellationToken cancellationToken = default)
     {
         return await _context.Payments
             .AsNoTracking()
-            .Where(p => p.UserId == userId)
-            .OrderByDescending(p => p.CreatedAt)
-            .ToListAsync(cancellationToken);
+            .FirstOrDefaultAsync(
+                p => p.BidId == bidId,
+                cancellationToken);
     }
 
     public async Task<List<Payment>> GetBySellerIdAsync(

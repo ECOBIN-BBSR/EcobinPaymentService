@@ -13,8 +13,8 @@ public interface IPaymentRepository
         long id,
         CancellationToken cancellationToken = default);
 
-    Task<List<Payment>> GetByUserIdAsync(
-        long userId,
+    Task<Payment?> GetByBidIdAsync(
+        Guid bidId,
         CancellationToken cancellationToken = default);
 
     Task<List<Payment>> GetBySellerIdAsync(

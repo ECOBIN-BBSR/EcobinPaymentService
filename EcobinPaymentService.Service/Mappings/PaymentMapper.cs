@@ -26,7 +26,7 @@ public static class PaymentMapper
         return new PaymentDetailsResponseDto
         {
             Id = payment.Id,
-            UserId = payment.UserId,
+            BidId = payment.BidId,
             SellerId = payment.SellerId,
             BuyerId = payment.BuyerId,
             Status = payment.Status,
