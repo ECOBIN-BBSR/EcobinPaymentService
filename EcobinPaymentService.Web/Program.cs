@@ -114,6 +114,22 @@ builder.Services
 // Authorization
 builder.Services.AddAuthorization();
 
+// CORS for local React frontend
+if (builder.Environment.IsDevelopment())
+{
+    builder.Services.AddCors(options =>
+    {
+        options.AddPolicy("ReactFrontend", policy =>
+        {
+            policy
+                .WithOrigins("http://localhost:5173")
+                .AllowAnyHeader()
+                .AllowAnyMethod();
+        });
+    });
+}
+
+
 #if DEBUG
 builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
 #endif
@@ -142,6 +158,15 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Routing
+app.UseRouting();
+
+// CORS for local frontend
+if (app.Environment.IsDevelopment())
+{
+    app.UseCors("ReactFrontend");
+}
 
 // Authentication and authorization
 app.UseAuthentication();

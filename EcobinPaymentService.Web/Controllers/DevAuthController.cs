@@ -57,35 +57,45 @@ public class DevAuthController : ControllerBase
             return NotFound();
         }
 
-        var identity = request.Identity
-            .Trim()
-            .ToLowerInvariant();
 
-        var (userId, role) = identity switch
+        var identity = request.Identity.Trim().ToLowerInvariant();
+
+        var role = identity switch
         {
-            "buyer" =>
-                (42L, PaymentRoles.Buyer),
-
-            "seller" =>
-                (25L, PaymentRoles.Seller),
-
-            "delivery" =>
-                (100L, PaymentRoles.DeliveryService),
-
-            "other-buyer" =>
-                (43L, PaymentRoles.Buyer),
-
-            _ =>
-                (0L, string.Empty)
+            "buyer" => PaymentRoles.Buyer,
+            "seller" => PaymentRoles.Seller,
+            "delivery" => PaymentRoles.DeliveryService,
+            _ => null
         };
 
-        if (userId == 0)
+        if (role is null)
         {
             return BadRequest(new
             {
-                message = "Invalid test identity."
+                message = "Invalid development identity."
             });
         }
+
+        long userId;
+
+        if (role == PaymentRoles.DeliveryService)
+        {
+            userId = 100L;
+        }
+        else
+        {
+            if (!request.UserId.HasValue ||
+                request.UserId.Value <= 0)
+            {
+                return BadRequest(new
+                {
+                    message = "A valid user ID is required."
+                });
+            }
+
+            userId = request.UserId.Value;
+        }
+
 
         var token = _jwtTokenService.GenerateToken(
             userId, role);
