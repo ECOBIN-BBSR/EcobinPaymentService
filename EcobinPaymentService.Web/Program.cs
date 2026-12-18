@@ -12,7 +12,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
-using EcobinPaymentService.Web.Authentication;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -62,7 +62,11 @@ var connectionString = builder.Configuration
         "Database connection string not found.");
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseNpgsql(connectionString));
+    options.UseNpgsql(connectionString, npgsqlOptions =>
+    {
+        npgsqlOptions.MigrationsHistoryTable(
+            "__PaymentMigrationsHistory");
+    }));
 
 // JWT configuration
 var jwtIssuer = builder.Configuration["Jwt:Issuer"]
@@ -114,9 +118,23 @@ builder.Services
 // Authorization
 builder.Services.AddAuthorization();
 
-#if DEBUG
-builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
-#endif
+// CORS for local React frontend
+if (builder.Environment.IsDevelopment())
+{
+    builder.Services.AddCors(options =>
+    {
+        options.AddPolicy("ReactFrontend", policy =>
+        {
+            policy
+                .WithOrigins("http://localhost:5173")
+                .AllowAnyHeader()
+                .AllowAnyMethod();
+        });
+    });
+}
+
+
+
 
 // Repository Layer
 builder.Services.AddScoped<IPaymentRepository, PaymentRepository>();
@@ -142,6 +160,15 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Routing
+app.UseRouting();
+
+// CORS for local frontend
+if (app.Environment.IsDevelopment())
+{
+    app.UseCors("ReactFrontend");
+}
 
 // Authentication and authorization
 app.UseAuthentication();

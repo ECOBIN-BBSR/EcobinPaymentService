@@ -7,7 +7,7 @@ public class Payment
 {
     public long Id { get; set; }
 
-    public long UserId { get; set; }
+    public Guid BidId { get; set; }
 
     public long SellerId { get; set; }
 

@@ -33,13 +33,33 @@ public class PaymentController : ControllerBase
         _getMyPaymentsService = getMyPaymentsService;
     }
 
+
+
     // Create Payment
     [HttpPost]
-    [Authorize(Roles = PaymentRoles.DeliveryService)]
+    [Authorize(Roles = PaymentRoles.Seller)]
     public async Task<ActionResult<PaymentDetailsResponseDto>> Create(
         [FromBody] CreatePaymentRequestDto request,
         CancellationToken cancellationToken)
     {
+        if (!TryGetAuthenticatedUserId(out long sellerId))
+        {
+            return Forbid();
+        }
+
+        if (request.SellerId != sellerId)
+        {
+            return Forbid();
+        }
+
+        if (request.BidId == Guid.Empty)
+        {
+            return BadRequest(new
+            {
+                message = "A valid BidId is required."
+            });
+        }
+
         var payment = await _createPaymentService.HandleAsync(
             request, cancellationToken);
 
@@ -48,6 +68,8 @@ public class PaymentController : ControllerBase
             new { id = payment.Id },
             payment);
     }
+
+
 
     // Activate Payment
     [HttpPost("{id:long}/activate")]
@@ -78,7 +100,7 @@ public class PaymentController : ControllerBase
     // Retrieve Payment by ID
     [HttpGet("{id:long}")]
     [Authorize(Roles =
-        PaymentRoles.Buyer + "," +
+        PaymentRoles.Collector + "," +
         PaymentRoles.Seller + "," +
         PaymentRoles.DeliveryService)]
     public async Task<ActionResult<PaymentDetailsResponseDto>> GetById(
@@ -106,7 +128,7 @@ public class PaymentController : ControllerBase
 
         // Verify payment ownership
         bool isBuyer =
-            User.IsInRole(PaymentRoles.Buyer) &&
+            User.IsInRole(PaymentRoles.Collector) &&
             payment.BuyerId == userId;
 
         bool isSeller =
@@ -124,7 +146,7 @@ public class PaymentController : ControllerBase
     // Retrieve authenticated user's payments
     [HttpGet("my")]
     [Authorize(Roles =
-        PaymentRoles.Buyer + "," + PaymentRoles.Seller)]
+        PaymentRoles.Collector + "," + PaymentRoles.Seller)]
     public async Task<ActionResult<List<PaymentDetailsResponseDto>>>
         GetMyPayments(CancellationToken cancellationToken)
     {
@@ -133,7 +155,7 @@ public class PaymentController : ControllerBase
             return Forbid();
         }
 
-        bool isBuyer = User.IsInRole(PaymentRoles.Buyer);
+        bool isBuyer = User.IsInRole(PaymentRoles.Collector);
         bool isSeller = User.IsInRole(PaymentRoles.Seller);
 
         // Exactly one marketplace role is expected
@@ -143,7 +165,7 @@ public class PaymentController : ControllerBase
         }
 
         string role = isBuyer
-            ? PaymentRoles.Buyer
+            ? PaymentRoles.Collector
             : PaymentRoles.Seller;
 
         var payments = await _getMyPaymentsService.HandleAsync(
