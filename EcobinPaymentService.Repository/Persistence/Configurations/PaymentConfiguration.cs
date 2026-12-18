@@ -1,4 +1,3 @@
-
 using EcobinPaymentService.Repository.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -15,31 +14,40 @@ public class PaymentConfiguration
         builder.HasKey(p => p.Id);
 
         builder.Property(p => p.Id)
+            .HasColumnName("id")
             .ValueGeneratedOnAdd();
 
         builder.Property(p => p.BidId)
+            .HasColumnName("bid_id")
             .HasColumnType("uuid")
             .IsRequired();
 
         builder.Property(p => p.SellerId)
+            .HasColumnName("seller_id")
             .IsRequired();
 
         builder.Property(p => p.BuyerId)
+            .HasColumnName("buyer_id")
             .IsRequired();
 
         builder.Property(p => p.Status)
-            .HasConversion<int>()
+            .HasColumnName("status")
+            .HasConversion<string>()
+            .HasMaxLength(50)
             .IsRequired();
 
         builder.Property(p => p.CreatedAt)
+            .HasColumnName("created_at")
             .HasColumnType("timestamp with time zone")
             .IsRequired();
 
         builder.Property(p => p.ActivatedAt)
+            .HasColumnName("activated_at")
             .HasColumnType("timestamp with time zone")
             .IsRequired(false);
 
         builder.Property(p => p.CompletedAt)
+            .HasColumnName("completed_at")
             .HasColumnType("timestamp with time zone")
             .IsRequired(false);
 
